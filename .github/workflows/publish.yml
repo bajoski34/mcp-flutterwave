@@ -70,7 +70,8 @@ jobs:
       - name: Update server.json version on release
         if: github.event_name == 'release'
         run: |
-          VERSION=$(echo "${{ github.ref }}" | sed 's/refs\/tags\/v//')
+          # Tags are published as both "1.5.0" and "v1.5.0"; strip an optional leading "v".
+          VERSION="${GITHUB_REF_NAME#v}"
           jq --arg v "$VERSION" '.version = $v' server.json > tmp && mv tmp server.json
           jq --arg v "$VERSION" '.packages[0].version = $v' server.json > tmp && mv tmp server.json
 
