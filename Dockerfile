@@ -7,7 +7,7 @@ ENV DOCKER=true
 COPY package*.json ./
 RUN npm ci --no-audit --no-fund
 
-COPY tsconfig.json ./
+COPY tsconfig.json orval.config.ts ./
 COPY bin/ ./bin/
 COPY src/ ./src/
 
